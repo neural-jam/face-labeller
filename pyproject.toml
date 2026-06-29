@@ -1,0 +1,39 @@
+[project]
+name = "face-labeller"
+version = "0.1.0"
+description = "Local, on-device one-shot face labeller — the Workshop 3 agentic-engineering vehicle."
+readme = "README.md"
+requires-python = ">=3.11"
+
+# Core deps are intentionally tiny so `face-labeller scan` runs the moment setup
+# finishes. The face stack (detection + embeddings) is declared here so the room
+# never fights an install mid-workshop, but it is imported LAZILY — only `label`
+# and `classify` touch it, and those are what get built agentically across Act 1.
+#
+# dlib is deliberately avoided (it needs a compiler + cmake and breaks one-command
+# setup on a high-variance day). InsightFace + onnxruntime ship prebuilt wheels.
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "insightface>=0.7.3",
+    "onnxruntime>=1.17",
+    "opencv-python-headless>=4.9",
+]
+
+[project.scripts]
+face-labeller = "face_labeller.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/face_labeller"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
