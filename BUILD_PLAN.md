@@ -34,14 +34,8 @@ Build the reusable, portable layer on top of the working tool:
 - **MCP + signal-vs-noise tooling** — current docs in context, and what the
   token compressors quietly drop.
 
-## Act 3 — Local & portable
-- Run the loop against a **local model** (facilitator demo) — the privacy
-  cash-in: code that can't leave the laptop can still run the loop.
-- Make the instruction layer **portable** (`AGENTS.md` ↔ `CLAUDE.md`).
-- Fill in your **stack-decision worksheet** — pay / local / skip.
 
 ## The take-home
 Not this tool — the **portable pattern layer** you built on it: a `CLAUDE.md` you
 understand, a skill and a subagent you made (not copied), and your stack
-decision. Drop them into a different repo next week and the agent is immediately
-a useful collaborator. That is the test.
+decision. 
